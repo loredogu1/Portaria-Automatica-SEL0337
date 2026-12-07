@@ -216,4 +216,3 @@ O projeto permitiu aplicar, de forma prática, conceitos de sistemas embarcados 
 - SEL0337 — Projetos em Sistemas Embarcados. Roteiro do Projeto Final, Parte 3, pp. 8, 13 e 14.
 - [Código-fonte Python](PratFinal.py)
 - [Esquemático elétrico](esquematico.svg)
-- [Relatório final em PDF](Relatorio_Final_Portaria_SEL0337.pdf)
