@@ -4,6 +4,7 @@
 **EESC-USP — São Carlos, dezembro de 2026**
 
 **Alunos:** Guilherme Pereira Loredo - 11885190
+
             Pedro Calarge Jankauskis - 14602161
 
 ## 1. Problema e requisitos
