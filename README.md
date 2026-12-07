@@ -1,11 +1,10 @@
-# SEL0337 — Projeto final, Parte 3
+# SEL0337 — Projeto final
 ## Sistema embarcado de controle de acesso por RFID e sensor ultrassônico
 
 **EESC-USP — São Carlos, dezembro de 2026**
 
 **Alunos:** Guilherme Pereira Loredo - 11885190
-
-            Pedro Calarge Jankauskis - 14602161
+              e Pedro Calarge Jankauskis - 14602161
 
 ## 1. Problema e requisitos
 
