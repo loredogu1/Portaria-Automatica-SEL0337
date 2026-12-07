@@ -1,0 +1,13 @@
+Verificações de software em ambiente externo à Raspberry Pi.
+Módulo pirc522 substituído por stub somente para importar o arquivo.
+Sem tag: OK
+Limite inferior: OK
+Dentro do intervalo: OK
+Limite superior: OK
+Acima do limite: OK
+Abaixo do limite: OK
+Sem eco: OK
+Lista de autorização: OK
+Antirrepetição: OK
+Criação e anexação de dois registros TXT temporários: OK
+Não testa GPIO, SPI, sensores nem latência física.
