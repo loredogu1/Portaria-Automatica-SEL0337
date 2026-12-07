@@ -3,7 +3,8 @@
 
 **EESC-USP — São Carlos, dezembro de 2026**
 
-**Integrantes e números USP:** preencher antes da entrega.
+**Alunos:** Guilherme Pereira Loredo - 11885190
+            Pedro Calarge Jankauskis - 14602161
 
 ## 1. Problema e requisitos
 
