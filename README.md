@@ -82,7 +82,7 @@ As fotos fornecidas documentam a montagem física e estados aceso/apagado do LED
 | LED aceso | Detalhe do LED aceso e tag |
 | <img src="fotos/1430816.jpg" width="260"> | <img src="fotos/1430818.jpg" width="260"> |
 
-Fonte: fotografias fornecidas pelo grupo.
+Fonte: fotografias dos proprios autores
 
 ## 7. Conclusão e limitações
 
