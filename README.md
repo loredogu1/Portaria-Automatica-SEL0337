@@ -88,8 +88,3 @@ Fonte: fotografias fornecidas pelo grupo.
 
 A solução integra identificação RFID, proximidade, sinalização e armazenamento em Linux embarcado. A montagem demonstra a viabilidade em bancada. Para uso comercial, seriam necessários mecanismos robustos de autenticação, proteção elétrica, invólucro, armazenamento confiável, ensaios e um atuador físico. A Raspberry Pi é adequada ao desenvolvimento, mas o Linux de propósito geral e esperas bloqueantes não garantem tempo real estrito; uma placa dedicada pode reduzir custo, dimensões e consumo em produção. A identificação por UID isoladamente não é autenticação segura.
 
-## Referências
-
-- SEL0337. Roteiro do Projeto Final, Partes 1–3, pp. 8, 13–14.
-- Código `PratFinal.txt` e fotografias fornecidas pelo grupo.
-- [Relatório em PDF](Relatorio_Final_Portaria_SEL0337.pdf).
