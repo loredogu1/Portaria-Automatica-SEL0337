@@ -1,3 +1,378 @@
+# Parte 1 – Caracterização de Sistemas Embarcados
+
+**Disciplina:** SEL0337 – Projetos em Sistemas Embarcados
+
+**Instituição:** Escola de Engenharia de São Carlos – Universidade de São Paulo (EESC-USP)
+
+**Alunos:**
+- Guilherme Pereira Loredo – 11885190
+- Pedro Calarge Jankauskis – 14602161
+
+## 1. Seleção do sistema embarcado
+
+### Porteiro eletrônico Intelbras XPE 1013 Plus ID
+
+<p align="center">
+  <img src="https://backend.intelbras.com/sites/default/files/2019-08/XPE1013_Persp_Dir.png" width="300">
+</p>
+
+<p align="center">
+  Figura 1 – Porteiro eletrônico XPE 1013 Plus ID. Fonte: Intelbras.
+</p>
+
+O produto selecionado para o estudo foi o porteiro eletrônico Intelbras XPE 1013 Plus ID, um sistema embarcado destinado à comunicação e ao controle de acesso em ambientes residenciais e comerciais.
+
+O equipamento permite identificar usuários por meio de tags RFID ou senhas, realizando o acionamento de fechaduras eletrônicas conforme as permissões cadastradas.
+
+A escolha desse produto está relacionada ao projeto prático desenvolvido pelo grupo na Parte 3, que consiste em um sistema de portaria automática utilizando Raspberry Pi, identificação RFID e detecção de proximidade.
+
+### 1.1. Principais funcionalidades
+
+- Identificação de usuários por RFID;
+- Controle de acesso por senha;
+- Acionamento de fechaduras eletrônicas;
+- Comunicação com apartamentos e portarias;
+- Cadastro e gerenciamento de credenciais;
+- Sinalização visual e sonora;
+- Monitoramento da abertura de portas;
+- Comunicação com centrais de controle de acesso.
+
+### 1.2. Aplicações típicas
+
+O equipamento pode ser empregado em condomínios residenciais, empresas, escritórios, instituições de ensino e outros ambientes que necessitam de controle de entrada de pessoas.
+
+O produto pertence ao segmento de segurança eletrônica, automação predial e controle de acesso.
+
+## 2. Características técnicas do sistema embarcado
+
+### 2.1. Unidade de processamento
+
+O equipamento possui um módulo eletrônico dedicado ao processamento dos comandos, à identificação de credenciais, à comunicação com dispositivos externos e ao acionamento das saídas.
+
+A unidade de processamento deve executar funções como:
+
+- Leitura e interpretação das credenciais RFID;
+- Processamento dos comandos do teclado;
+- Verificação das permissões de acesso;
+- Controle das saídas;
+- Gerenciamento das interfaces de comunicação.
+
+O fabricante não especifica publicamente o modelo do processador, sua arquitetura ou frequência de operação nos documentos consultados.
+
+### 2.2. Memória
+
+O produto possui capacidade para armazenar até 4.000 tags RFID e 4.000 senhas de usuários.
+
+A manutenção dessas informações após o desligamento do equipamento indica a necessidade de armazenamento não volátil.
+
+Entretanto, a documentação consultada não informa a capacidade física da memória RAM, Flash, ROM ou EEPROM, nem a tecnologia específica utilizada para armazenar as credenciais.
+
+### 2.3. Sistema operacional
+
+O funcionamento do equipamento é baseado em firmware dedicado, responsável pelo gerenciamento das funções de controle de acesso.
+
+Não foi identificado na documentação se o equipamento utiliza um sistema operacional de tempo real (RTOS), um sistema operacional de propósito geral ou uma implementação bare metal.
+
+### 2.4. Interfaces de comunicação com fio
+
+| Interface | Aplicação |
+|---|---|
+| RS485 | Integração com sistemas de controle de acesso |
+| Micro-USB | Atualização do firmware |
+| Ramal telefônico | Comunicação com centrais de portaria e PABX |
+| DTMF | Transmissão de comandos por tons |
+| Contatos elétricos | Integração com sensores, botoeiras e fechaduras |
+
+A utilização do RS485 possibilita a comunicação com equipamentos externos de controle de acesso.
+
+Os barramentos internos, como SPI, I2C e UART, não são detalhados pelo fabricante.
+
+### 2.5. Interfaces de comunicação sem fio
+
+O equipamento utiliza a tecnologia RFID (Radio Frequency Identification), operando na frequência de 13,56 MHz.
+
+A tecnologia possibilita a identificação de credenciais sem a necessidade de contato físico entre o usuário e o leitor.
+
+O leitor gera um campo eletromagnético que permite alimentar uma tag passiva e realizar a troca de informações necessárias à sua identificação.
+
+Não foram identificadas funcionalidades Wi-Fi, Bluetooth, Zigbee ou LoRa na documentação do produto.
+
+### 2.6. Entradas e saídas
+
+O sistema possui interfaces destinadas à leitura de comandos e ao acionamento de dispositivos externos.
+
+| Elemento | Tipo | Função |
+|---|---|---|
+| Teclado | Entrada | Digitação de senhas e comandos |
+| Leitor RFID | Entrada | Identificação de credenciais |
+| Botoeiras | Entrada | Solicitação de abertura |
+| Sensores de porta | Entrada | Monitoramento da abertura |
+| LEDs | Saída | Indicação do estado do sistema |
+| Alto-falante | Saída | Comunicação e sinalização sonora |
+| Relé | Saída | Acionamento de dispositivos externos |
+| Saída para fechadura | Saída | Liberação física do acesso |
+
+A documentação não apresenta informações detalhadas sobre os GPIOs internos, conversores ADC/DAC ou canais PWM.
+
+### 2.7. Sensores e atuadores
+
+Os principais elementos de entrada e saída são:
+
+**Sensores e dispositivos de entrada:**
+
+- Leitor de identificação RFID;
+- Microfone para comunicação por voz;
+- Teclado numérico;
+- Entradas para até dois sensores externos de abertura;
+- Entradas para até duas botoeiras.
+
+**Atuadores e dispositivos de saída:**
+
+- LEDs indicadores;
+- Alto-falante;
+- Relé de acionamento;
+- Fechaduras eletromecânicas externas.
+
+O processamento das informações permite determinar se uma solicitação de acesso deve ser atendida e realizar a sinalização correspondente.
+
+### 2.8. Fonte de energia e alimentação
+
+O equipamento permite alimentação pela rede elétrica ou por uma fonte externa de 12 Vcc e 1 A.
+
+A arquitetura deve realizar a adequação das tensões necessárias ao funcionamento dos circuitos internos.
+
+O fabricante não informa o modelo dos reguladores de tensão, a arquitetura do gerenciamento de energia ou a existência de um circuito interno de alimentação de emergência.
+
+### 2.9. Firmware e atualizações
+
+O produto permite a atualização de firmware por meio da interface USB.
+
+O firmware é responsável pelo funcionamento dos periféricos, gerenciamento das credenciais, comunicação e execução das regras de controle de acesso.
+
+As atualizações possibilitam a correção de problemas e a implementação de melhorias sem a substituição completa do hardware.
+
+Não foi identificado suporte a atualizações remotas OTA na documentação consultada.
+
+### 2.10. Segurança e proteção
+
+O sistema possui mecanismos de controle de acesso baseados em credenciais RFID e senhas.
+
+O cadastro de usuários permite restringir a entrada de pessoas não autorizadas.
+
+Entre os mecanismos de segurança disponíveis, destacam-se:
+
+- Cadastro e exclusão de credenciais;
+- Senha de configuração;
+- Controle de abertura de fechaduras;
+- Monitoramento de portas;
+- Sinalização de tentativas de acesso negadas.
+
+A documentação consultada não detalha os algoritmos criptográficos empregados internamente.
+
+A utilização de RFID, por si só, não garante segurança contra clonagem de credenciais, sendo necessária a adoção de mecanismos adequados de autenticação.
+
+### 2.11. Armazenamento externo
+
+Não foi identificado suporte a cartões microSD, discos rígidos ou outros dispositivos de armazenamento externo.
+
+O produto possui capacidade própria de armazenamento de credenciais, podendo também integrar sistemas externos de gerenciamento de acesso.
+
+### 2.12. Interface com o usuário
+
+A interação com o equipamento ocorre por meio de um teclado de 13 teclas, leitor RFID, indicadores luminosos, microfone e alto-falante.
+
+A sinalização visual permite identificar o resultado de uma solicitação de acesso:
+
+- LED verde: acesso liberado;
+- LED vermelho: acesso negado ou erro.
+
+A combinação dessas interfaces permite a utilização do equipamento sem a necessidade de um computador conectado diretamente ao terminal.
+
+## 3. Arquitetura funcional do sistema
+
+O diagrama a seguir representa conceitualmente a organização funcional do equipamento, sem reproduzir o esquemático eletrônico interno do fabricante.
+
+```mermaid
+flowchart TD
+    A[Tag RFID] --> B[Leitor RFID]
+    C[Teclado] --> D[Unidade de processamento]
+    B --> D
+    E[Sensores de porta] --> D
+    F[Botoeiras] --> D
+    G[Memoria de credenciais] <--> D
+    H[Interface RS485] <--> D
+    D --> I[LEDs indicadores]
+    D --> J[Sinalizacao sonora]
+    D --> K[Rele de acionamento]
+    K --> L[Fechadura eletronica]
+    M[Fonte de alimentacao] --> D
+```
+
+A unidade de processamento recebe as informações provenientes dos dispositivos de entrada, verifica as condições de acesso e determina o acionamento das saídas.
+
+Essa arquitetura caracteriza um sistema embarcado por possuir uma aplicação específica, integração entre hardware e software e interação direta com dispositivos físicos.
+
+## 4. Validação científica
+
+### 4.1. Artigo 1 – Fundamentos da tecnologia RFID
+
+**Título:** An Introduction to RFID Technology
+
+**Autor:** Roy Want
+
+**Base de pesquisa:** IEEE Xplore
+
+**Termos de busca:** RFID technology AND identification
+
+**Ano de publicação:** 2006
+
+**Periódico:** IEEE Pervasive Computing
+
+**DOI:** 10.1109/MPRV.2006.2
+
+**Referência:**
+
+R. Want, "An Introduction to RFID Technology," IEEE Pervasive Computing, vol. 5, no. 1, pp. 25–33, 2006. doi: 10.1109/MPRV.2006.2.
+
+[Acessar artigo](https://doi.org/10.1109/MPRV.2006.2)
+
+[Texto completo disponibilizado pelo autor](https://www.researchgate.net/publication/3437143_An_Introduction_to_RFID_Technology)
+
+#### Resumo
+
+O artigo apresenta os princípios de funcionamento da identificação por radiofrequência, abordando tags ativas e passivas, comunicação eletromagnética e aplicações da tecnologia. O autor discute as vantagens da identificação sem contato físico, além dos desafios associados ao custo, alcance de comunicação e privacidade. O estudo fornece fundamentos importantes para a compreensão de sistemas embarcados que utilizam RFID.
+
+#### Análise crítica
+
+**Qual é a questão de pesquisa principal abordada pelo artigo?**
+
+O trabalho busca explicar os fundamentos da tecnologia RFID, suas possibilidades de aplicação e os desafios técnicos e econômicos relacionados à sua adoção.
+
+**Qual é a importância do problema tratado para a área do conhecimento?**
+
+A identificação automática sem contato permite desenvolver sistemas embarcados capazes de reconhecer objetos e usuários, reduzindo a necessidade de intervenção manual. Essa tecnologia é especialmente relevante para automação industrial, logística e controle de acesso.
+
+**Os autores mencionam limitações do estudo ou da tecnologia?**
+
+O artigo discute desafios relacionados aos custos dos dispositivos e à privacidade dos usuários. Por ter sido publicado em 2006, também possui a limitação temporal de não contemplar tecnologias de autenticação desenvolvidas posteriormente.
+
+**Que pergunta ou crítica poderia ser feita ao autor?**
+
+Quais mecanismos modernos de autenticação poderiam ser empregados para aumentar a segurança de sistemas RFID de baixo custo, mantendo a simplicidade de implementação em dispositivos embarcados?
+
+**Relação com o projeto desenvolvido:**
+
+O artigo fundamenta a utilização do leitor RFID RC522 empregado no protótipo, permitindo compreender a comunicação entre o leitor e as tags utilizadas para identificar os usuários.
+
+### 4.2. Artigo 2 – Aplicação de RFID em sistemas de controle de acesso
+
+**Título:** Standalone RFID Access Control System with Data-Integrity Verification Capabilities
+
+**Autores:** Valentin Popa, Adrian I. Petrariu, Partemie M. Mutescu, Alexandru A. Maftei e Alexandru Lavric
+
+**Base de pesquisa:** PubMed / Sensors
+
+**Termos de busca:** RFID AND access control system
+
+**Ano de publicação:** 2026
+
+**Periódico:** Sensors
+
+**DOI:** 10.3390/s26092892
+
+**Referência:**
+
+V. Popa, A. I. Petrariu, P. M. Mutescu, A. A. Maftei and A. Lavric, "Standalone RFID Access Control System with Data-Integrity Verification Capabilities," Sensors, vol. 26, no. 9, art. 2892, 2026. doi: 10.3390/s26092892.
+
+[Acessar artigo completo](https://doi.org/10.3390/s26092892)
+
+#### Resumo
+
+O artigo apresenta um sistema descentralizado de controle de acesso utilizando RFID. As permissões são armazenadas nas credenciais e verificadas localmente, reduzindo a dependência de servidores centrais. A solução incorpora mecanismos de verificação da integridade dos dados e identificação de possíveis clonagens. O sistema foi implementado em um campus universitário e avaliado durante aproximadamente um ano.
+
+#### Análise crítica
+
+**Qual é a questão de pesquisa principal abordada pelo artigo?**
+
+O trabalho investiga como desenvolver um sistema de controle de acesso RFID independente de uma infraestrutura centralizada, mantendo a confiabilidade e a integridade das credenciais.
+
+**Qual é a importância do problema tratado para a área do conhecimento?**
+
+A independência de servidores externos permite que sistemas embarcados continuem operando mesmo durante falhas de comunicação. Essa característica é importante para aplicações de segurança que necessitam de disponibilidade e confiabilidade.
+
+**Os autores mencionam limitações do estudo ou da tecnologia?**
+
+Os autores identificam oportunidades de melhoria relacionadas à revogação de cartões perdidos ou roubados, ao monitoramento remoto e à ampliação dos recursos de registro e auditoria.
+
+**Que pergunta ou crítica poderia ser feita aos autores?**
+
+Como o sistema se comportaria em uma instalação com um número significativamente maior de usuários e pontos de acesso, especialmente diante da necessidade de revogação imediata de credenciais?
+
+**Relação com o projeto desenvolvido:**
+
+O artigo apresenta uma aplicação semelhante ao protótipo desenvolvido pelo grupo, pois utiliza RFID para identificação e processamento local para decidir sobre a liberação de acesso. Também demonstra possibilidades de evolução relacionadas à segurança e ao gerenciamento das credenciais.
+
+## 5. Comparação com o protótipo desenvolvido
+
+| Característica | Produto comercial | Protótipo desenvolvido |
+|---|---|---|
+| Identificação RFID | 13,56 MHz | RC522 – 13,56 MHz |
+| Processamento | Eletrônica dedicada | Raspberry Pi 3 |
+| Detecção de presença | Não identificada | HC-SR04 |
+| Sinalização visual | LEDs indicadores | LED |
+| Acionamento físico | Fechadura eletrônica | Representado pelo LED |
+| Credenciais | Cadastro de tags e senhas | Identificação por UID, com cadastro opcional |
+| Armazenamento | Memória de credenciais | Histórico em arquivo TXT |
+| Software | Firmware dedicado | Python e Linux embarcado |
+| Aplicação | Controle de acesso comercial | Protótipo acadêmico |
+
+O produto comercial apresenta uma arquitetura dedicada, voltada à segurança e à operação cotidiana.
+
+Por outro lado, o protótipo desenvolvido pelo grupo utiliza uma plataforma de propósito geral, proporcionando maior flexibilidade para implementação, programação, experimentação e integração de sensores.
+
+A Raspberry Pi possibilitou reunir a aquisição dos dados, o processamento, a sinalização visual e o armazenamento das tentativas de acesso em uma única plataforma.
+
+A implementação acadêmica permite demonstrar os princípios fundamentais de funcionamento de uma portaria automatizada, embora não possua todos os mecanismos de segurança necessários a um produto comercial.
+
+## 6. Conclusão
+
+O estudo do porteiro eletrônico Intelbras XPE 1013 Plus ID permitiu identificar características fundamentais de sistemas embarcados aplicados ao controle de acesso, incluindo processamento dedicado, armazenamento de informações, comunicação, integração de sensores e acionamento de dispositivos externos.
+
+A análise dos artigos científicos possibilitou compreender os fundamentos da tecnologia RFID, suas aplicações e os desafios relacionados à segurança e à confiabilidade.
+
+A comparação com o protótipo desenvolvido na Parte 3 demonstra como tecnologias presentes em produtos comerciais podem ser exploradas em aplicações acadêmicas utilizando plataformas de desenvolvimento.
+
+Assim, o trabalho relaciona os conceitos teóricos de sistemas embarcados com sua implementação prática.
+
+## 7. Referências bibliográficas
+
+[1] INTELBRAS. XPE 1013 Plus ID – Terminal dedicado porteiro eletrônico de 13 teclas. Página oficial do produto.
+
+https://www.intelbras.com/pt-br/terminal-dedicado-porteiro-eletronico-de-13-teclas-xpe-1013-plus-id
+
+[2] INTELBRAS. Manual do usuário – XPE 1001 Plus ID e XPE 1013 Plus ID.
+
+https://backend.intelbras.com/sites/default/files/2026-09/Manual_XPE_1001_1013_Plus_ID_01-26_site_0.pdf
+
+[3] INTELBRAS. Datasheet – XPE 1013 Plus ID.
+
+https://backend.intelbras.com/sites/default/files/2024-01/DATASHEET%20%20XPE%201013%20PLUS%20ID%202.pdf
+
+[4] WANT, R. An Introduction to RFID Technology. IEEE Pervasive Computing, v. 5, n. 1, p. 25–33, 2006.
+
+https://doi.org/10.1109/MPRV.2006.2
+
+[5] POPA, V.; PETRARIU, A. I.; MUTESCU, P. M.; MAFTEI, A. A.; LAVRIC, A. Standalone RFID Access Control System with Data-Integrity Verification Capabilities. Sensors, v. 26, n. 9, art. 2892, 2026.
+
+https://doi.org/10.3390/s26092892
+
+---
+
+# Parte 3 – Implementação Prática do Sistema Embarcado
+
+
+
+
 # SEL0337 — Projetos em Sistemas Embarcados
 
 ## Projeto Final – Sistema de Controle de Acesso por RFID e Sensor Ultrassônico
